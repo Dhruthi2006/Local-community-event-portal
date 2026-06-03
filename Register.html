@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+    <style>
+        body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+form{
+    width: 500px;
+    margin: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px lightgray;
+}
+
+h2{
+    text-align: center;
+    color: #333;
+}
+
+label{
+    display: inline-block;
+    width: 100px;
+    margin-top: 10px;
+}
+
+input,
+select{
+    width: 300px;
+    padding: 8px;
+    margin-top: 10px;
+}
+
+button{
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #45a049;
+}
+
+#feeDisplay{
+    color: blue;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#Result{
+    display: block;
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body>
+
+    <form onsubmit="EventResult(event)">
+        <h2>Registration for the Event</h2>
+
+        <label for="name">Name:</label>
+        <input type="text" id="name" required placeholder="Enter Name">
+        <br><br>
+
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" placeholder="Enter Phone Number"
+               onblur="validatePhone()" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required placeholder="Enter Email">
+        <br><br>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" required>
+        <br><br>
+
+        <label for="eventType">Event:</label>
+        <select id="eventType" onchange="displayFee(); savePreference();" required>
+            <option value="">Select Event</option>
+            <option value="Music Festival">Music Festival</option>
+            <option value="Food Carnival">Food Carnival</option>
+            <option value="Art Workshop">Art Workshop</option>
+        </select>
+
+        <p id="feeDisplay"></p>
+
+        <br>
+
+        <button type="submit">
+            Submit Registration
+        </button>
+
+        <button type="button" onclick="clearPreferences()">
+            Clear Preferences
+        </button>
+
+        <br><br>
+
+        <output id="Result"></output>
+    </form>
+
+    <script>
+
+        function EventResult(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+
+            document.getElementById("Result").innerHTML =
+                "Registration Successful! Thank you, " + name;
+        }
+
+        function validatePhone() {
+            let number = document.getElementById("phone").value;
+
+            if (number.length != 10) {
+                alert("Phone number must be exactly 10 digits");
+            }
+        }
+
+        function displayFee() {
+            let eventType = document.getElementById("eventType").value;
+            let feeText = "";
+
+            if (eventType === "Music Festival") {
+                feeText = "Event Fee: ₹500";
+            }
+            else if (eventType === "Food Carnival") {
+                feeText = "Event Fee: ₹300";
+            }
+            else if (eventType === "Art Workshop") {
+                feeText = "Event Fee: ₹400";
+            }
+
+            document.getElementById("feeDisplay").innerHTML = feeText;
+        }
+
+        function savePreference() {
+            let selectedType =
+                document.getElementById("eventType").value;
+
+            localStorage.setItem("preferredEvent", selectedType);
+            sessionStorage.setItem("currentSessionEvent", selectedType);
+
+            alert("Preference Saved!");
+        }
+
+        window.onload = function () {
+            let savedType = localStorage.getItem("preferredEvent");
+
+            if (savedType) {
+                document.getElementById("eventType").value = savedType;
+                displayFee();
+            }
+        };
+
+        function clearPreferences() {
+            localStorage.clear();
+            sessionStorage.clear();
+
+            document.getElementById("eventType").value = "";
+            document.getElementById("feeDisplay").innerHTML = "";
+
+            alert("Preferences Cleared!");
+        }
+
+    </script>
+
+</body>
+</html>
